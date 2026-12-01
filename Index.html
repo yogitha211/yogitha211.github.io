@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adapaka Yogitha | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #fff9fc;
+  --text: #40364b;
+  --muted: #897d91;
+  --pink: #f4c9dc;
+  --lavender: #ddd2fa;
+  --blue: #d5e9fa;
+  --card: rgba(255,255,255,.78);
+  --accent: #a17bc2;
+  --border: #eee4f2;
+}
+
+body.dark {
+  --bg: #211d2b;
+  --text: #f8edf9;
+  --muted: #c0b2ca;
+  --card: rgba(57,47,69,.85);
+  --border: #51445f;
+  --accent: #d5b3f2;
+  --pink: #79516b;
+  --lavender: #594c76;
+  --blue: #405d77;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .35s;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 17px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.theme {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+section {
+  padding: 100px 9%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background:
+    radial-gradient(circle at 85% 20%,var(--pink),transparent 28%),
+    radial-gradient(circle at 15% 85%,var(--blue),transparent 30%),
+    var(--bg);
+}
+
+.hero-content { max-width: 600px; }
+
+.tag {
+  display: inline-block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px,7vw,82px);
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 490px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 24px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn:hover { transform: translateY(-4px); opacity: .85; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.profile-art {
+  width: 310px;
+  height: 310px;
+  min-width: 260px;
+  border-radius: 48% 52% 60% 40%;
+  background: linear-gradient(140deg,var(--pink),var(--lavender),var(--blue));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 100px;
+  position: relative;
+  animation: float 5s ease-in-out infinite;
+  box-shadow: 0 20px 60px rgba(160,120,180,.18);
+}
+
+.profile-art::before {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: -15px;
+  font-size: 45px;
+  color: var(--accent);
+}
+
+.profile-art::after {
+  content: "♡";
+  position: absolute;
+  bottom: 15px;
+  left: -20px;
+  font-size: 60px;
+  color: var(--accent);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title small {
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px,5vw,45px);
+  margin-top: 12px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(150,110,170,.1);
+}
+
+.card h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info div {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.info strong {
+  display: block;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.info span {
+  font-size: 14px;
+}
+
+.education {
+  max-width: 750px;
+  margin: auto;
+}
+
+.edu-item {
+  border-left: 3px solid var(--pink);
+  padding: 5px 0 30px 25px;
+  position: relative;
+}
+
+.edu-item::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: var(--accent);
+  border-radius: 50%;
+  left: -8px;
+  top: 8px;
+}
+
+.edu-item h3 { font-size: 18px; margin-bottom: 7px; }
+.edu-item p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+.skills-grid, .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.skill {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.skill .emoji { font-size: 35px; margin-bottom: 15px; }
+.skill h3 { font-size: 16px; margin-bottom: 8px; }
+.skill p { font-size: 12px; }
+
+.project {
+  min-height: 205px;
+}
+
+.project .emoji { font-size: 32px; margin-bottom: 15px; }
+.project h3 { font-size: 18px; margin-bottom: 10px; }
+.project p { font-size: 13px; }
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.interests span {
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-card {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-card p {
+  margin: 15px 0 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+footer span { color: var(--accent); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero { flex-direction: column-reverse; text-align: center; padding-top: 130px; }
+  .hero-content { display:flex; flex-direction:column; align-items:center; }
+  .profile-art { width:240px; height:240px; font-size:75px; }
+  .about-grid { grid-template-columns:1fr; }
+  .skills-grid,.projects-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  nav { padding:15px 5%; }
+  .menu { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:var(--bg);
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.active { display:flex; }
+  section { padding:80px 6%; }
+  .skills-grid,.projects-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:49px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Yogitha.</div>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#education" onclick="closeMenu()">Education</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <button class="theme" onclick="toggleTheme()" id="themeBtn">☾</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
+
+    <h1>Hi, I'm<br><span>Yogitha.</span></h1>
+
+    <p>
+      A first-year B.Tech student pursuing
+      Computer Science and Engineering
+      (Artificial Intelligence & Data Science)
+      at Vignan University.
+      <br><br>
+      Learning, exploring and building my own
+      journey in the world of technology.
+    </p>
+
+    <div class="buttons">
+      <a href="#about" class="btn">Discover Me ♡</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="profile-art">🌷</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="section-title reveal">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me ♡</h2>
+  </div>
+
+  <div class="about-grid reveal">
+
+    <div class="card">
+      <h3>My Story 🌸</h3>
+      <p>
+        Hello! I'm Adapaka Yogitha, a passionate
+        learner and a first-year engineering student.
+        I am currently pursuing B.Tech in CSE
+        (Artificial Intelligence & Data Science)
+        at Vignan University.
+
+        <br><br>
+
+        I'm beginning my journey in technology
+        with curiosity and enthusiasm. I love
+        discovering new things, learning useful
+        skills and exploring creative ideas.
+
+        <br><br>
+
+        My goal is to continuously improve myself
+        and turn my knowledge into meaningful work.
+      </p>
+    </div>
+
+    <div class="card info">
+      <h3>Personal Details ✨</h3>
+
+      <div>
+        <strong>FULL NAME</strong>
+        <span>Adapaka Yogitha</span>
+      </div>
+
+      <div>
+        <strong>DEGREE</strong>
+        <span>Bachelor of Technology</span>
+      </div>
+
+      <div>
+        <strong>BRANCH</strong>
+        <span>CSE (AI & DS)</span>
+      </div>
+
+      <div>
+        <strong>YEAR</strong>
+        <span>First Year</span>
+      </div>
+
+      <div>
+        <strong>UNIVERSITY</strong>
+        <span>Vignan University</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <div class="section-title reveal">
+    <small>MY ACADEMIC JOURNEY</small>
+    <h2>Education 🎓</h2>
+  </div>
+
+  <div class="card education reveal">
+
+    <div class="edu-item">
+      <h3>B.Tech – CSE (AI & DS)</h3>
+      <p>Vignan University</p>
+      <p>First Year | Currently Pursuing</p>
+    </div>
+
+    <div class="edu-item">
+      <h3>Intermediate Education</h3>
+      <p>Andhra Pradesh Board of Intermediate Education</p>
+      <p>Completed</p>
+    </div>
+
+    <div class="edu-item">
+      <h3>School Education</h3>
+      <p>Completed Secondary Education</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <div class="section-title reveal">
+    <small>WHAT I'M LEARNING</small>
+    <h2>My Skills 🌱</h2>
+  </div>
+
+  <div class="skills-grid reveal">
+
+    <div class="card skill">
+      <div class="emoji">💻</div>
+      <h3>C Programming</h3>
+      <p>Learning programming fundamentals.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="emoji">📊</div>
+      <h3>MS Excel</h3>
+      <p>Exploring spreadsheets and formulas.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="emoji">📝</div>
+      <h3>MS Office</h3>
+      <p>Learning digital productivity tools.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="emoji">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Exploring AI and data science concepts.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="emoji">🎨</div>
+      <h3>Creativity</h3>
+      <p>Interested in creative ideas and design.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="emoji">🌐</div>
+      <h3>Web Development</h3>
+      <p>Interested in learning HTML, CSS and JS.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <div class="section-title reveal">
+    <small>MY WORK & IDEAS</small>
+    <h2>Projects ✨</h2>
+  </div>
+
+  <div class="projects-grid reveal">
+
+    <div class="card project">
+      <div class="emoji">🌷</div>
+      <h3>Personal Portfolio</h3>
+      <p>
+        A pastel-themed personal website
+        created using HTML, CSS and JavaScript.
+      </p>
+    </div>
+
+    <div class="card project">
+      <div class="emoji">📚</div>
+      <h3>Learning Projects</h3>
+      <p>
+        A space for my upcoming programming
+        and academic projects.
+      </p>
+    </div>
+
+    <div class="card project">
+      <div class="emoji">💡</div>
+      <h3>Future Ideas</h3>
+      <p>
+        Exploring innovative ideas in AI,
+        data science and technology.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+
+  <div class="section-title reveal">
+    <small>BEYOND TECHNOLOGY</small>
+    <h2>My Interests ♡</h2>
+  </div>
+
+  <div class="interests reveal">
+    <span>🌸 Creativity</span>
+    <span>🤖 Artificial Intelligence</span>
+    <span>📖 Learning</span>
+    <span>💻 Technology</span>
+    <span>🎨 Designing</span>
+    <span>✨ Personal Growth</span>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="section-title reveal">
+    <small>LET'S CONNECT</small>
+    <h2>Contact Me 💌</h2>
+  </div>
+
+  <div class="card contact-card reveal">
+
+    <h3>Thank you for visiting!</h3>
+
+    <p>
+      I'm at the beginning of my engineering journey
+      and excited about everything ahead.
+      Feel free to connect with me.
+    </p>
+
+    <!-- Add your email or social links here -->
+
+    <a href="mailto:your-email@example.com" class="btn">
+      Say Hello ♡
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  Made with <span>♡</span> by Adapaka Yogitha
+  <br><br>
+  © 2026 | My Personal Portfolio
+</footer>
+
+<script>
+
+// Mobile navigation
+
+function toggleMenu() {
+  document.getElementById("navLinks")
+    .classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks")
+    .classList.remove("active");
+}
+
+// Dark and light theme
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  document.getElementById("themeBtn").textContent =
+    isDark ? "☀" : "☾";
+}
+
+// Scroll animations
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
